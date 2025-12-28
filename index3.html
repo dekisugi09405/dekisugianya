@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Anya ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    min-height: 100vh;
+    color: #b3002d;
+}
+
+/* Heading */
+h1 {
+    font-size: 36px;
+    color: #c60039;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255,0,92,0.6);
+    animation: glow 2s infinite alternate;
+    margin-bottom: 20px;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(255,0,92,0.3); }
+    to { text-shadow: 0 0 22px rgba(255,0,92,0.9); }
+}
+
+/* Images */
+.img-box { width: 90%; max-width: 300px; background: white; padding: 10px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin:15px auto; transition: transform 0.4s, box-shadow 0.4s; }
+.img-box:hover { transform: scale(1.03); box-shadow: 0 15px 35px rgba(255,0,100,0.4); }
+img { width:100%; border-radius:14px; }
+
+/* Message text */
+.message, .apology-text {
+    margin: 20px auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 95%;
+    animation: fade 3s infinite alternate;
+}
+.apology-text { font-weight: 500; }
+.apology-bold { font-weight:600; font-size:20px; display:block; margin-top:10px; }
+@keyframes fade { from{opacity:0.7;} to{opacity:1;} }
+
+/* Envelope */
+.envelope-container {
+    position: relative;
+    width: 160px;
+    height: 120px;
+    margin: 30px auto;
+    cursor: pointer;
+    animation: floatUpDown 2s infinite ease-in-out;
+}
+.envelope {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border: 2px solid #c60039;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s;
+}
+.envelope:hover { transform: scale(1.05); }
+.envelope::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-bottom: 60px solid #c60039;
+    transform-origin: top;
+    transition: transform 0.5s;
+}
+.envelope.open::before { transform: rotateX(180deg); }
+
+.envelope-text {
+    position: absolute;
+    font-size: 16px;
+    color: #c60039;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Reveal teddy and message */
+.reveal-message {
+    display:none;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: #b3002d;
+    animation: fadeIn 1s ease forwards;
+}
+.teddy {
+    display:none;
+    margin: 10px auto;
+    font-size: 80px;
+    animation: pop 0.5s ease forwards;
+}
+@keyframes fadeIn { 0%{ opacity:0; transform: translateY(-10px);} 100%{ opacity:1; transform: translateY(0);} }
+@keyframes pop { 0%{ transform: scale(0);} 100%{ transform: scale(1);} }
+@keyframes floatUpDown { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+/* Floating hearts & roses */
+.floating {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    animation: rise linear infinite;
+    pointer-events: none;
+    opacity: 0.8;
+}
+@keyframes rise {
+    0% { transform: translateY(0) rotate(0deg); opacity:0.7;}
+    50% { transform: translateY(-350px) rotate(15deg); opacity:1;}
+    100% { transform: translateY(-700px) rotate(-15deg); opacity:0;}
+}
+
+/* Signature */
+.signature { margin-top: 30px; font-size:18px; font-weight:600; color:#c60039; }
+
+/* Button */
+.btn { margin-top: 25px; padding: 14px 28px; font-size: 18px; color: #ff6b6b; background: #fff; border-radius: 30px; border: none; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: transform 0.3s;}
+.btn:hover { transform: scale(1.07); }
+
+@media(max-width:480px){
+    h1{ font-size:28px;}
+    .message,.apology-text{font-size:16px;}
+    .apology-bold{font-size:18px;}
+    .floating{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<h1>Sorry Anya ❤️</h1>
+
+<!-- Images -->
+<div class="img-box">
+  <img src="https://i.ibb.co/139nVTM/a-bouquet-of-red-roses-is-placed-on-a-wooden-table-with-a-heart-shaped-design-in-the-background-the.jpg" alt="Roses">
+</div>
+<div class="img-box">
+  <img src="https://i.ibb.co/FbBQtn6Z/teddy-bear-red-roses-card-260nw-147700775.webp" alt="Teddy Bear">
+</div>
+<div class="img-box">
+  <img src="https://i.ibb.co/4nkpytc3/132216d97aa4bd8a06f8a3f6ec8f732f.jpg" alt="Love">
+</div>
+
+<!-- Apology messages -->
+<div class="message">
+❤️ These little things are just to make you smile… because your smile is the cutest thing in the world. ❤️
+</div>
+
+<div class="apology-text">
+I know I upset you, and I'm really sorry.<br>
+You mean a lot to me, and I never want to hurt you.<br><br>
+I miss your smile… your voice… everything feels incomplete without you.<br>
+<span class="apology-bold">Please forgive me 🤍 I want to make everything right again.</span>
+</div>
+
+<!-- Envelope -->
+<div class="envelope-container" id="envelope">
+  <div class="envelope">
+    <div class="envelope-text">Tap here ❤️</div>
+  </div>
+</div>
+
+<!-- Teddy bear & message reveal -->
+<div class="teddy" id="teddy">🧸🌹</div>
+<div class="reveal-message" id="revealMessage">You are the most cutest person in the world 🥰</div>
+
+<button class="btn" onclick="alert('Thank you for forgiving me ❤️')">Tap if you forgive me</button>
+<div class="signature">Your Dekisugi</div>
+
+<!-- JavaScript for floating hearts, roses, and envelope -->
+<script>
+// Floating hearts & roses
+function createFloating(){
+  const floating = document.createElement('div');
+  floating.className = 'floating';
+  const emojis = ['❤️','💖','💜','🌹'];
+  floating.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  floating.style.left = Math.random()*window.innerWidth+'px';
+  floating.style.fontSize = (Math.random()*12+18)+'px';
+  floating.style.animationDuration = (6+Math.random()*4)+'s';
+  document.body.appendChild(floating);
+  setTimeout(()=>floating.remove(),10000);
+}
+setInterval(createFloating,500);
+
+// Envelope click event
+const envelope = document.getElementById('envelope');
+const teddy = document.getElementById('teddy');
+const revealMessage = document.getElementById('revealMessage');
+envelope.addEventListener('click', ()=>{
+  envelope.querySelector('.envelope').classList.add('open');
+  teddy.style.display='block';
+  revealMessage.style.display='block';
+});
+</script>
+
+</body>
+</html>
